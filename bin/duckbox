@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+SCRIPT_DIR=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)
+if [ -d "$SCRIPT_DIR/../duckbox" ]; then
+	PACKAGE_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/.." && pwd)
+elif [ -d "$SCRIPT_DIR/../lib/duckbox" ]; then
+	PACKAGE_ROOT=$(CDPATH= cd -- "$SCRIPT_DIR/../lib" && pwd)
+else
+	printf '%s\n' "DuckBox package not found next to its launcher." >&2
+	exit 1
+fi
+
+PYTHONPATH="$PACKAGE_ROOT${PYTHONPATH:+:$PYTHONPATH}" exec python3 -m duckbox "$@"
